@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cmath>
 
 using namespace std;
 
@@ -26,28 +27,43 @@ int main() {
       cin >> SPOTS_PER_ROW;
       cout << endl;
 
-      cout << "Enter the percent of large parking spots in each level: ";
+      if(NUM_OF_LEVELS <= 0 || SPOTS_PER_LEVEL <= 0 || SPOTS_PER_ROW <= 0 || SPOTS_PER_LEVEL%SPOTS_PER_ROW != 0){
+        cout << "Invalid Input. \nCannot build such a parking lot." << endl;
+        cout << endl;
+        cout << "Ending the program..." << endl;
+        return 0;
+      }
+
+      cout << "Enter the percent of large parking spots in each level (whole numbers for percentage): ) ";
       cin >> percentLarge;
       cout << endl;
-      percentLarge /= 100;
-      cout << "Enter the percent of motorcycle parking spots in each level: ";
+      cout << "Enter the percent of motorcycle parking spots in each level (whole numbers for percentage): ";
       cin >> percentMotorcycle;
-      percentMotorcycle /= 100;
       cout << endl;
 
 
-      if(NUM_OF_LEVELS <= 0 || SPOTS_PER_LEVEL <= 0 || SPOTS_PER_ROW <= 0 || percentLarge < 0 || percentMotorcycle < 0){
+      if(percentLarge < 0 || percentMotorcycle < 0 || percentLarge > 100 || percentMotorcycle > 100 || percentLarge + percentMotorcycle > 100){
         cout << "Invalid Input. \nCannot build such a parking lot." << endl;
         cout << endl;
         cout << "Ending the program..." << endl;
         return 0;
       }
-      if(percentLarge > 100 || percentMotorcycle > 100 || SPOTS_PER_LEVEL%SPOTS_PER_ROW != 0){
+
+      percentLarge /= 100;
+      percentMotorcycle /= 100;
+
+      int numLarge = round(percentLarge * SPOTS_PER_LEVEL);
+      int numMotorcycle = round(percentMotorcycle * SPOTS_PER_LEVEL);
+      int compactSpots = SPOTS_PER_LEVEL - numLarge - numMotorcycle;
+
+      if(numLarge + numMotorcycle + compactSpots != SPOTS_PER_LEVEL) {
         cout << "Invalid Input. \nCannot build such a parking lot." << endl;
         cout << endl;
         cout << "Ending the program..." << endl;
         return 0;
       }
+
+      cout << "The parking lot has been built successfully!" << endl;
 
     }
 }
