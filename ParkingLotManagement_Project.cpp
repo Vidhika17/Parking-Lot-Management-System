@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cmath>
+#include "ParkingLot.h"
 
 using namespace std;
 
@@ -65,5 +66,7 @@ int main() {
 
       cout << "The parking lot has been built successfully!" << endl;
 
+      ParkingLot lot1(NUM_OF_LEVELS, numLarge, numMotorcycle, compactSpots);
+      lot1.toString();
     }
 }
