@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 #include "ParkingSpot.h"
+ 
 
 using namespace std;
 
@@ -14,10 +15,12 @@ class Level {
         void levelToString();
         bool findAvailableSpots(char vehicleType);
         bool removeVehicleFromSpot(char vehicleType);
+        string generateSpotId(ParkingSpot spot);
 
     private:
         int levelNumber, largeSpots, compactSpots, motorcycleSpots, spotsPerRow, numRows;
         vector<ParkingSpot> spots;
+        int spotIndex;
 
 };
 

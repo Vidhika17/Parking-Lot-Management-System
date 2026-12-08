@@ -9,6 +9,7 @@ using namespace std;
 class ParkingSpot{
     public:
         ParkingSpot(char vehicleType);
+        ParkingSpot(string spotId);
         bool isAvailable();
         bool canFitVehicle(char vehicleType);
         void occupySpot(char type);
@@ -17,10 +18,12 @@ class ParkingSpot{
         void freeSpot();
         char toString();
 
+
     private:
         char vehicleType;
         bool isOccupied;
         char spotType;
+        string spotId;
 };
 
 #endif

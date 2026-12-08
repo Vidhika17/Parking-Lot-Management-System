@@ -5,7 +5,11 @@ ParkingSpot::ParkingSpot(char spotType){
     this->spotType = spotType;
     this->isOccupied = false;
 }
-
+ParkingSpot::ParkingSpot(string spotId){
+    this->vehicleType = ' ';
+    this->spotId = spotId;
+    this->isOccupied = false;
+}
 bool ParkingSpot::isAvailable(){
     return (!isOccupied);
 }
@@ -43,6 +47,7 @@ char ParkingSpot::getVehicleType(){
 char ParkingSpot::getSpotType(){
     return spotType;
 }
+
 
 char ParkingSpot::toString(){
     if(isOccupied){

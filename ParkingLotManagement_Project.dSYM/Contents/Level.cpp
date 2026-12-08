@@ -7,9 +7,10 @@ Level::Level(int levelNum, int largeSpots, int compactSpots, int motorcycleSpots
     this->motorcycleSpots = motorcycleSpots;
     this->spotsPerRow = spotsPerRow;
     this->numRows = (largeSpots + compactSpots + motorcycleSpots) / spotsPerRow;
+    this->spotIndex = 0;
 
     for(int i = 0; i < largeSpots; i++){
-        ParkingSpot spotl('l');
+        ParkingSpot spotl('c');
         spots.push_back(spotl);
     }
     for(int i = 0; i < compactSpots; i++){
@@ -35,6 +36,7 @@ bool Level::findAvailableSpots(char vehicleType){
                             for(int j = 0; j < 5; j++){
                                 spots[idx[j]].occupySpot('B');
                             }
+                            spotIndex = idx[0];
                             return true;
                         }
                     } else {
@@ -53,6 +55,7 @@ bool Level::findAvailableSpots(char vehicleType){
     for(int i = 0; i < spots.size(); i++){
         if(spots[i].isAvailable() && spots[i].canFitVehicle(vehicleType)){
             spots[i].occupySpot(vehicleType);
+            spotIndex = i;
             return true;
         }
     }
@@ -78,6 +81,12 @@ bool Level::removeVehicleFromSpot(char vehicleType){
         }
     }
     return false;
+}
+
+string Level::generateSpotId(ParkingSpot spot){
+    string spotId = "";
+    spotId = string() + spot.getVehicleType() + " " + to_string(levelNumber) + to_string(spotIndex);
+    return spotId;
 }
 
 void Level::levelToString(){
