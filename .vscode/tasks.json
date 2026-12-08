@@ -8,9 +8,13 @@
                 "-fcolor-diagnostics",
                 "-fansi-escape-codes",
                 "-g",
-                "${file}",
+                "-std=c++17",
+                "${fileDirname}/ParkingLotManagement_Project.cpp",
+                "${fileDirname}/ParkingLot.cpp",
+                "${fileDirname}/Level.cpp",
+                "${fileDirname}/ParkingSpot.cpp",
                 "-o",
-                "${fileDirname}/${fileBasenameNoExtension}"
+                "${fileDirname}/parking"
             ],
             "options": {
                 "cwd": "${fileDirname}"
